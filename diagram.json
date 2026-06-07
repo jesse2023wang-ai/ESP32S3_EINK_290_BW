@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Jesse wall",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "attrs": { "builder": "esp-idf" },
+      "top": 0,
+      "left": 500,
+      "rotate": 270
+    },
+    {
+      "type": "board-epaper-2in9",
+      "id": "epd",
+      "top": 50,
+      "left": 50,
+      "rotate": 180
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnA",
+      "top": 10,
+      "left": 380,
+      "rotate": 180,
+      "attrs": { "label": "A-UP" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnB",
+      "top": 170,
+      "left": 380,
+      "rotate": 180,
+      "attrs": { "label": "B-DOWN" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ], 
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    ["epd:VCC", "esp:3V3.1", "red", []],
+    ["epd:GND", "esp:GND.2", "black", []],
+
+    ["epd:CLK", "esp:16", "green", []],
+    ["epd:DIN", "esp:15", "green", []],
+    ["epd:CS", "esp:5", "green", []],
+    ["epd:DC", "esp:6", "green", []],
+    ["epd:RST", "esp:7", "green", []],
+    ["epd:BUSY","esp:4", "green", []],
+    ["btnA:1.l", "esp:13", "blue", []],
+    ["btnA:2.l", "esp:GND.1", "black", []],
+    ["btnB:1.l", "esp:14", "blue", []],
+    ["btnB:2.l", "esp:GND.1", "black", []]
+  ]
+}
